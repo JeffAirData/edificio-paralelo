@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Edifício Paralelo</title>
+<meta name="claude:search" content="Página interativa de um prédio em corte com sete andares e um elevador. A pessoa escolhe um andar, lê bilhetes fictícios entre setores e joga uma mesa de refinamento de dados. Visual de pôr do sol coral. Também: conto interativo de escritório, jogo sobre limpeza de dados.">
+<meta name="description" content="Um prédio, sete setores que não se enxergam e uma mesa de dados para limpar sem saber a pergunta.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--sky:#ff8f6b;--ink:#2a0f2e;--paper:#fff;--sun:#ffdc4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,52px)}h2{font-size:clamp(32px,4.5vw,44px)}h3{font-size:25px}
+p{margin:0;max-width:66ch}a{color:inherit}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button{font:600 16px Barlow,system-ui,sans-serif;color:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.act{background:var(--ink);color:#fff;border:0;border-radius:6px;padding:10px 18px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:grid;gap:8px;margin-bottom:24px}
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px;align-items:start}
+.bld{background:#f4efee;padding:12px 12px 0;box-shadow:14px 0 0 #c9573a;position:relative}
+.bld::before{content:"";position:absolute;left:18%;right:44%;top:-14px;height:14px;background:#d9cfce}
+.shaft{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px}
+.well{background:var(--ink);position:relative}
+.car{position:absolute;left:6px;right:6px;height:calc(100%/7 - 8px);top:calc(var(--at,2)*100%/7 + 4px);background:var(--sun);transition:top .9s cubic-bezier(.5,0,.3,1);display:grid;place-items:center;font:700 26px "Barlow Condensed",sans-serif}
+.car::before{content:"";position:absolute;inset:0 50% 0 auto;width:2px;background:#c79f16}
+.car b{position:relative;background:var(--sun);padding:0 5px}
+.car::after{content:"";position:absolute;bottom:100%;left:50%;width:2px;height:600px;background:#8b6f90}
+.well{overflow:hidden}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:end;width:100%;height:74px;padding:0 0 0 14px;border:0;border-bottom:7px solid #f4efee;text-align:left;position:relative;background:var(--w)}
+.fl span{align-self:center;line-height:1.15}.fl small{display:block;font-weight:500;font-size:14px;margin-top:3px}
+.fl svg{width:100%;height:62px;display:block}
+.fl[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--ink)}
+.side{background:#fff;padding:22px;display:grid;gap:14px}
+.side dt{font-weight:600}.side dl,.side dd{margin:0}.side dd{margin-bottom:10px}
+.tk{background:var(--sun);padding:12px 14px;margin-top:8px}.tk b{display:block}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}.bld{margin-right:14px}}
+</style>
+<section class="band"><div class="in">
+<div class="top"><h1>Edifício Paralelo</h1><p>Sete setores que não se enxergam. Só o elevador leva o que um andar sabe até o outro. Escolha um andar.</p></div>
+<div class="stage">
+<div class="bld"><div class="shaft"><div class="well"><div class="car" id="car"><b id="num">4</b></div></div><div id="floors"></div></div></div>
+<div class="side" id="side" aria-live="polite"></div>
+</div></div></section>
+
+<style>
+.story{background:#fff}.log{font-size:clamp(20px,2.4vw,25px);line-height:1.4;margin:16px 0 34px;max-width:52ch}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.cols ul,.cols ol{padding-left:20px;margin:12px 0 0}.cols li{margin-bottom:10px}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band story"><div class="in">
+<h2>O argumento</h2>
+<p class="log">No Edifício Paralelo, cada setor começa o dia sem saber o que os outros fizeram. No quarto andar, uma equipe limpa dados que ninguém explica. Até o dia em que um bilhete chega pelo elevador com a pergunta que faltava.</p>
+<div class="cols">
+<div><h3>Regras do prédio</h3><ul>
+<li>Nenhum andar vê o trabalho do outro.</li>
+<li>O elevador transporta bilhetes, nunca pessoas.</li>
+<li>Todo bilhete diz o que ficou pronto, o que falta fazer e onde está.</li>
+<li>Quem recebe um bilhete pode devolvê-lo com uma pergunta.</li></ul></div>
+<div><h3>Quem trabalha lá</h3><ul>
+<li><b>Íris, Refinamento.</b> Limpa tabelas há anos e começa a anotar as linhas que descarta.</li>
+<li><b>Otto, Recepção.</b> Lê tudo o que entra e percebe padrões antes dos outros.</li>
+<li><b>Nair, Obras.</b> Tem a planta do prédio. Falta um andar no desenho.</li>
+<li><b>A Diretoria.</b> Assina as decisões sem dizer de onde vieram.</li></ul></div>
+<div><h3>Primeiros três episódios</h3><ol>
+<li><b>Linha 212.</b> Íris descarta um registro incompleto. No dia seguinte ele volta.</li>
+<li><b>Bilhete sem remetente.</b> O elevador para no quarto andar com uma pergunta escrita à mão.</li>
+<li><b>Planta baixa.</b> Nair e Íris trocam bilhetes e descobrem para quem os dados são limpos.</li></ol></div>
+<div><h3>O que a história discute</h3><p style="margin-top:12px">Dado limpo não existe sozinho: ele é limpo para responder a alguma coisa. Quando a pergunta some no caminho, o erro continua no resultado, só que com boa aparência.</p></div>
+</div></div></section>
+
+<style>
+.desk{background:var(--ink);color:#fff}.desk :focus-visible{outline-color:var(--sun)}
+.desk .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:22px;align-items:start}
+.rec{background:#fff;color:var(--ink);padding:24px}.rec dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:16px 0 22px;font-size:19px}
+.rec dt{font-weight:600}.rec dd{margin:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two button{border:2px solid var(--ink);background:#fff;border-radius:6px}.two button:hover{background:var(--sun)}
+.q{padding:16px 0;border-top:1px solid #7b5b80}.q b{font:700 38px "Barlow Condensed",sans-serif;color:var(--sun);display:block}
+@media(max-width:700px){.desk .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band desk"><div class="in">
+<h2>Mesa do Refinamento</h2>
+<p style="margin-top:10px">Seis registros fictícios de uma fila de consultas. Mantenha ou descarte cada um. Ninguém vai lhe dizer para que servem.</p>
+<div class="grid"><div class="rec" id="rec"></div><div id="res" aria-live="polite"></div></div>
+</div></section>
+
+<style>.foot{padding-bottom:40px}.foot p{margin-top:10px}</style>
+<section class="band foot"><div class="in"><h2>Sobre esta página</h2>
+<p>Uma brincadeira de <a href="https://www.linkedin.com/in/jefferson-omelo">Jefferson Melo</a> sobre dados e contexto, feita com a ajuda do Claude. Outros projetos estão no <a href="https://github.com/jeffairdata">GitHub</a>.</p>
+<p>A ideia nasceu da série Ruptura (Severance). História, personagens e registros são fictícios, e a página não tem vínculo com a série.</p></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const F=[
+["6","Diretoria","Assina as decisões","Ninguém lembra quem fez a primeira pergunta","#f7b7c6",'<path d="M60 40h120v6H60zM70 46h6v16h-6zM164 46h6v16h-6z" fill="#2a0f2e"/><path d="M108 22h24v18h-24z" fill="#8c2f4f"/><circle cx="120" cy="14" r="8" fill="#2a0f2e"/><path d="M200 8h36v26h-36z" fill="#fff"/><path d="M204 30l10-12 8 7 10-13" fill="none" stroke="#8c2f4f" stroke-width="3"/>'],
+["5","Comunicação","Anuncia os resultados","O comunicado ficou pronto antes dos números","#ffc48a",'<path d="M40 14h58v36H40z" fill="#2a0f2e"/><path d="M45 19h48v26H45z" fill="#fff"/><path d="M52 26h30v4H52zM52 34h20v4H52z" fill="#d2602c"/><path d="M64 50h10v12H64z" fill="#2a0f2e"/><path d="M150 26l34-14v38l-34-12zM138 26h14v12h-14z" fill="#d2602c"/><path d="M146 38h8l5 20h-9z" fill="#2a0f2e"/><path d="M194 22l14-6M196 32h16M194 42l14 6" stroke="#2a0f2e" stroke-width="3"/>'],
+["4","Refinamento de Dados","Limpa o que chega","Íris guarda uma lista das linhas que descartou","#9fd8e6",'<path d="M20 44h216v5H20z" fill="#2a0f2e"/><g fill="#fff" stroke="#2a0f2e" stroke-width="4"><path d="M36 16h40v24H36zM108 16h40v24h-40zM180 16h40v24h-40z"/></g><path d="M43 24h26M43 31h18M115 24h26M115 31h12M187 24h26M187 31h20" stroke="#1d7f97" stroke-width="3"/><path d="M28 49h5v13h-5zM126 49h5v13h-5zM224 49h5v13h-5z" fill="#2a0f2e"/>'],
+["3","Saúde","Cuida da fila de consultas","A fila do relatório é menor que a da sala de espera","#bfe0a8",'<path d="M30 40h110v6H30zM36 46h5v16h-5zM128 46h5v16h-5z" fill="#2a0f2e"/><g fill="#3f7a34"><path d="M42 24h18v16H42zM76 24h18v16H76zM110 24h18v16h-18z"/></g><g fill="#2a0f2e"><circle cx="51" cy="17" r="7"/><circle cx="85" cy="17" r="7"/><circle cx="119" cy="17" r="7"/></g><path d="M180 8h44v36h-44z" fill="#fff"/><path d="M197 14h10v8h8v9h-8v8h-10v-8h-8v-9h8z" fill="#3f7a34"/>'],
+["2","Obras","Mantém o prédio de pé","Na planta de Nair falta um andar","#ffe08a",'<path d="M30 62V28l30-18 30 18v34z" fill="#b87a00"/><path d="M52 42h16v20H52z" fill="#2a0f2e"/><path d="M128 4h6v58h-6zM112 10h96v5h-96zM196 15h2v16h-2z" fill="#2a0f2e"/><path d="M184 31h26v12h-26z" fill="#b87a00"/><path d="M160 54h70v8h-70zM170 46h50v8h-50z" fill="#d99a1c"/>'],
+["1","Pessoas","Contrata e transfere","Ninguém pediu transferência para o quarto andar","#b9c4f5",'<path d="M34 20h50v42H34z" fill="#2a0f2e"/><path d="M38 24h42v15H38zM38 43h42v15H38z" fill="#5a6bd0"/><path d="M54 30h10v3H54zM54 49h10v3H54z" fill="#fff"/><path d="M130 6h36v46h-36z" fill="#fff"/><circle cx="148" cy="18" r="6" fill="#5a6bd0"/><path d="M137 30h22M137 37h22M137 44h14" stroke="#2a0f2e" stroke-width="3"/><path d="M190 62l0-14h14v-14h14V20h14v42z" fill="#5a6bd0"/>'],
+["T","Recepção","Recebe tudo o que entra","Otto reconhece a letra de um bilhete sem remetente","#e4c3ee",'<path d="M30 36h100v26H30z" fill="#7d3c91"/><path d="M24 31h112v6H24z" fill="#2a0f2e"/><circle cx="80" cy="11" r="7" fill="#2a0f2e"/><path d="M69 19h22v12H69z" fill="#fff"/><path d="M166 34h40v26h-40zM176 22h40v26h-40z" fill="#fff" stroke="#2a0f2e" stroke-width="3"/><path d="M176 22l20 14 20-14" fill="none" stroke="#2a0f2e" stroke-width="3"/>']];
+const T=[
+["Recepção","Refinamento de Dados","Seis registros chegaram sem remetente","Limpar até o fim do dia"],
+["Refinamento de Dados","Diretoria","A tabela está limpa","Dizer qual era a pergunta"],
+["Obras","Refinamento de Dados","A planta do prédio foi conferida","Contar quantos andares vocês enxergam"],
+["Saúde","Comunicação","A fila diminuiu no relatório","Não anunciar antes de saber quem saiu dela"]];
+const inb=n=>T.filter(t=>t[1]===n),out=n=>T.filter(t=>t[0]===n);
+const cnt=n=>{const c=inb(n).length;return c?c+(c>1?" bilhetes esperando":" bilhete esperando"):"Sem bilhetes"};
+$("floors").innerHTML=F.map((f,i)=>`<button class="fl" data-i="${i}" style="--w:${f[4]}" aria-pressed="false"><span>${f[1]}<small>${cnt(f[1])}</small></span><svg viewBox="0 0 250 62" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${f[5]}</svg></button>`).join("");
+const card=(t,l)=>`<div class="tk"><b>${l}</b>${t[2]}.<br>Pedido: ${t[3].charAt(0).toLowerCase()+t[3].slice(1)}.</div>`;
+function go(i,user){
+ const f=F[i],n=f[1];
+ $("car").style.setProperty("--at",i);$("num").textContent=f[0];
+ document.querySelectorAll(".fl").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
+ $("side").innerHTML=`<div><h2>${n}</h2><p>${f[0]==="T"?"Térreo":f[0]+"º andar"}. ${f[2]}.</p></div><dl><dt>O que se comenta</dt><dd>${f[3]}</dd></dl><div><h3>Bilhetes</h3>${inb(n).map(t=>card(t,"Chegou de "+t[0])).join("")+out(n).map(t=>card(t,"Enviado para "+t[1])).join("")||"<p>Nada no elevador para este andar.</p>"}</div>`;
+ if(user&&innerWidth<=820)$("side").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"});
+}
+$("floors").onclick=e=>{const b=e.target.closest(".fl");if(b)go(+b.dataset.i,true)};
+go(2);
+
+/* registro: especialidade, espera, telefone, observação, serve p/ média, serve p/ ligação */
+const R=[
+["Ortopedia","212 dias","Em branco","Nenhuma",1,0],
+["Cardiologia","45 dias","Completo","Nenhuma",1,1],
+["Oftalmologia","−3 dias","Completo","Nenhuma",0,1],
+["Cardiologia","45 dias","Completo","Repetido do anterior",0,0],
+["Dermatologia","Em branco","Completo","Nenhuma",0,1],
+["Ortopedia","98 dias","Faltam dígitos","Nenhuma",1,0]];
+let a=[];
+function desk(){
+ const k=a.length;
+ if(k<R.length){const r=R[k];
+  $("rec").innerHTML=`<h3>Registro ${k+1} de ${R.length}</h3><dl>${["Especialidade","Espera","Telefone","Observação"].map((l,j)=>`<dt>${l}</dt><dd>${r[j]}</dd>`).join("")}</dl><div class="two"><button data-v="1">Manter</button><button data-v="0">Descartar</button></div>`;
+  $("res").innerHTML=k?`<p>${k===1?"1 decisão tomada":k+" decisões tomadas"}. A pergunta continua com a Diretoria.</p>`:"<p>A pergunta que esses dados respondem está em outro andar. Ela chega pelo elevador quando você terminar.</p>";
+ }else{
+  const s=j=>R.filter((r,i)=>r[j]===a[i]).length;
+  $("rec").innerHTML=`<h3>O bilhete chegou</h3><p style="margin:12px 0 20px">Eram duas perguntas possíveis, e quatro dos seis registros mudam de destino conforme a pergunta. O telefone em branco não atrapalha a média de espera. A espera negativa não impede uma ligação.</p><button class="act" id="again">Refazer a mesa</button>`;
+  $("again").onclick=()=>{a=[];desk()};
+  $("res").innerHTML=`<div class="q"><b>${s(4)} de 6</b>decisões certas se a pergunta era: qual é o tempo médio de espera?</div><div class="q"><b>${s(5)} de 6</b>decisões certas se a pergunta era: para quem ligamos amanhã?</div>`;
+ }
+}
+$("rec").onclick=e=>{const v=e.target.dataset.v;if(v!==undefined){a.push(+v);desk();$("rec").querySelector("button").focus({preventScroll:true})}};
+desk();
+}
+</script></body></html>
